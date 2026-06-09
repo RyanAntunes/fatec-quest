@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     api_v1_prefix: str = '/api/v1'
 
     secret_key: str = Field(..., alias='SECRET_KEY')
-    access_token_expire_minutes: int = 60
+    access_token_expire_minutes: int = Field(default=60, alias='ACCESS_TOKEN_EXPIRE_MINUTES')
     database_url: str = Field(..., alias='DATABASE_URL')
 
     openai_api_key: str | None = Field(default=None, alias='OPENAI_API_KEY')
@@ -25,13 +25,11 @@ class Settings(BaseSettings):
     question_max_generation_attempts: int = Field(default=3, alias='QUESTION_MAX_GENERATION_ATTEMPTS')
     question_min_review_score: int = Field(default=8, alias='QUESTION_MIN_REVIEW_SCORE')
 
-    # Frontend
     frontend_url: str = Field(
         default='http://localhost:5173',
         alias='FRONTEND_URL'
     )
 
-    # SMTP / envio de e-mail
     smtp_host: str | None = Field(default=None, alias='SMTP_HOST')
     smtp_port: int = Field(default=587, alias='SMTP_PORT')
     smtp_user: str | None = Field(default=None, alias='SMTP_USER')
@@ -44,13 +42,13 @@ class Settings(BaseSettings):
         alias='CORS_ORIGINS'
     )
 
-@property
-def cors_origins_list(self) -> list[str]:
-    return [
-        origin.strip()
-        for origin in self.cors_origins.split(',')
-        if origin.strip()
-    ]
+    @property
+    def cors_origins_list(self) -> list[str]:
+        return [
+            origin.strip()
+            for origin in self.cors_origins.split(',')
+            if origin.strip()
+        ]
 
 
 @lru_cache
